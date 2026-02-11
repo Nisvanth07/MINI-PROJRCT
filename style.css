@@ -1,0 +1,333 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* =========================
+   GLOBAL
+========================= */
+body {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+}
+
+/* =========================
+   CONTAINERS
+========================= */
+.container {
+  width: 380px;
+  padding: 36px;
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(16px);
+  border-radius: 20px;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45);
+  animation: fadeIn 0.6s ease;
+}
+
+.container.wide {
+  width: 900px;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* =========================
+   HEADINGS
+========================= */
+h2 {
+  text-align: center;
+  margin-bottom: 18px;
+  font-weight: 600;
+}
+
+h3 {
+  text-align: center;
+  margin-bottom: 12px;
+  font-weight: 500;
+  opacity: 0.9;
+}
+
+/* =========================
+   INPUTS
+========================= */
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 12px 14px;
+  margin: 8px 0;
+  border: none;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.95);
+  color: #333;
+  font-size: 14px;
+  outline: none;
+  transition: 0.3s;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  box-shadow: 0 0 0 2px rgba(0, 198, 255, 0.5);
+}
+
+/* PREMIUM DATE PICKER */
+input[type="date"] {
+  cursor: pointer;
+  font-weight: 500;
+}
+
+/* =========================
+   BUTTONS
+========================= */
+button {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #00c6ff, #0072ff);
+  color: #ffffff;
+  font-weight: 500;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 25px rgba(0, 114, 255, 0.5);
+}
+
+button:active {
+  transform: scale(0.98);
+}
+
+/* =========================
+   LINKS
+========================= */
+.link {
+  text-align: center;
+  margin-top: 14px;
+}
+
+.link a {
+  color: #00c6ff;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+/* =========================
+   CALENDAR HEADER
+========================= */
+.calendar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 25px 0 10px;
+}
+
+.calendar-header button {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  font-size: 18px;
+}
+
+#monthYear {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+/* =========================
+   DAY NAMES
+========================= */
+.day-names {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  margin-top: 15px;
+  text-align: center;
+  font-weight: 500;
+  opacity: 0.85;
+}
+
+/* =========================
+   CALENDAR GRID
+========================= */
+#calendar {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 12px;
+  margin-top: 12px;
+}
+
+/* =========================
+   DAY CARD
+========================= */
+.day {
+  min-height: 110px;
+  padding: 10px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.15);
+  cursor: pointer;
+  transition: 0.25s;
+  position: relative;
+}
+
+.day:hover {
+  background: rgba(255, 255, 255, 0.22);
+  transform: translateY(-3px);
+}
+
+.day-number {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+/* =========================
+   EVENT TAGS
+========================= */
+.event-tag {
+  margin-top: 6px;
+  font-size: 11px;
+  padding: 4px 8px;
+  border-radius: 8px;
+  color: #fff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.exam {
+  background: linear-gradient(135deg, #ff4b2b, #ff416c);
+}
+
+.holiday {
+  background: linear-gradient(135deg, #2ecc71, #27ae60);
+}
+
+.event {
+  background: linear-gradient(135deg, #3498db, #2980b9);
+}
+
+/* =========================
+   MODAL
+========================= */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background: #1f2a36;
+  padding: 26px;
+  border-radius: 18px;
+  width: 360px;
+  box-shadow: 0 25px 60px rgba(0,0,0,0.5);
+}
+
+.modal-content h3 {
+  margin-bottom: 15px;
+}
+
+.close-btn {
+  background: #555;
+  margin-top: 10px;
+}
+
+/* =========================
+   NOTIFICATION
+========================= */
+.notification {
+  position: fixed;
+  top: 20px;
+  right: -320px;
+  padding: 14px 24px;
+  background: linear-gradient(135deg, #00c6ff, #0072ff);
+  border-radius: 14px;
+  font-weight: 500;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+  transition: 0.4s ease;
+  z-index: 2000;
+}
+
+.notification.show {
+  right: 20px;
+}
+/* ===== DASHBOARD LAYOUT ===== */
+.dashboard {
+  display: flex;
+  gap: 20px;
+}
+
+.sidebar {
+  width: 220px;
+  background: rgba(0,0,0,0.25);
+  padding: 20px;
+  border-radius: 14px;
+}
+
+.sidebar h3 {
+  text-align: center;
+  margin-bottom: 15px;
+}
+
+.sidebar button {
+  width: 100%;
+  margin: 8px 0;
+  padding: 12px;
+  border-radius: 10px;
+  background: linear-gradient(135deg,#00c6ff,#0072ff);
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+.content {
+  flex: 1;
+}
+
+.section {
+  animation: fadeIn 0.4s ease;
+}
+
+.hidden {
+  display: none;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+}
+
+th, td {
+  padding: 10px;
+  text-align: center;
+  background: rgba(255,255,255,0.15);
+}
+
+th {
+  background: rgba(0,0,0,0.4);
+}
+.section {
+  display: none;
+}
+
+.section.active {
+  display: block;
+}

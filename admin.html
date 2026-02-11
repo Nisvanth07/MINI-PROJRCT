@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Admin Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container wide">
+  <h2>Admin Dashboard</h2>
+
+  <!-- ADD EVENT -->
+  <div class="event-form">
+    <h3>Add Academic Event</h3>
+
+    <input type="text" id="eventTitle" placeholder="Event Title">
+
+    <!-- PREMIUM DATE PICKER -->
+    <input type="date" id="eventDate" class="date-picker">
+
+    <select id="eventType">
+      <option value="holiday">Holiday</option>
+      <option value="exam">Exam</option>
+      <option value="event">Event</option>
+    </select>
+
+    <textarea id="eventDesc" placeholder="Description"></textarea>
+    <button onclick="addEvent()">Add Event</button>
+  </div>
+
+  <!-- CALENDAR HEADER -->
+  <div class="calendar-header">
+    <button onclick="changeMonth(-1)">❮</button>
+    <div id="monthYear"></div>
+    <button onclick="changeMonth(1)">❯</button>
+  </div>
+
+  <!-- DAY NAMES -->
+  <div class="day-names">
+    <div>Sun</div><div>Mon</div><div>Tue</div>
+    <div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
+  </div>
+
+  <!-- CALENDAR -->
+  <div id="calendar"></div>
+</div>
+
+<!-- NOTIFICATION -->
+<div id="notification" class="notification">Event added</div>
+
+<!-- MODAL -->
+<div class="modal" id="eventModal">
+  <div class="modal-content">
+    <h3>Events</h3>
+    <div id="modalEvents"></div>
+    <button class="close-btn" onclick="closeModal()">Close</button>
+  </div>
+</div>
+
+<script src="script.js"></script>
+<script>initCalendar(true);</script>
+</body>
+</html>
